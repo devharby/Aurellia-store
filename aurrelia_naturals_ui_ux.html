@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurrelia Naturals | Make It Count — العناية الطبيعية بالبشرة والشعر</title>
+
+  <!-- Google Fonts: Cairo & Tajawal للعربية + Cormorant Garamond & Plus Jakarta Sans للإنجليزية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF9F6',
+            sand: '#F2EFE9',
+            borderSand: '#E5DFD3',
+            olive: {
+              DEFAULT: '#2F3E32',
+              light: '#435747',
+              dark: '#1F2A21',
+            },
+            gold: {
+              DEFAULT: '#B89B5E',
+              light: '#D4BC87',
+              soft: '#F7F3EA',
+            },
+            charcoal: '#1F2421',
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'Tajawal', 'sans-serif'],
+            serifEn: ['Cormorant Garamond', 'serif'],
+            sansEn: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #FAF9F6;
+      color: #1F2421;
+      overflow-x: hidden;
+    }
+
+    .font-en-serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .font-en-sans {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* تأثيرات زجاجية ناعمة للزجاجات الافتراضية */
+    .bottle-shadow {
+      filter: drop-shadow(0 22px 28px rgba(47, 62, 50, 0.16));
+    }
+
+    /* تخصيص شريط التمرير */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF9F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9C1B1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2F3E32;
+    }
+  </style>
+</head>
+<body class="bg-cream text-charcoal antialiased selection:bg-olive selection:text-white">
+
+  <!-- ==================== 1. الشريط العلوي (Top Bar) ==================== -->
+  <div class="bg-olive text-white text-xs sm:text-sm py-2.5 px-4 text-center tracking-wide relative z-40">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-6">
+      <span class="flex items-center gap-1.5 font-medium">
+        <svg class="w-4 h-4 text-gold-light shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+        </svg>
+        شحن مجاني لجميع المحافظات للطلبات فوق 1000 ج.م
+      </span>
+      <span class="hidden sm:inline text-white/30">|</span>
+      <span class="text-gold-light font-semibold">
+        خصم ثابت 20% لأعضاء Aurrelia Pro ✨
+      </span>
+    </div>
+  </div>
+
+  <!-- ==================== 2. الهيدر الرئيسي (WoodMart 3-Column Header) ==================== -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-borderSand transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-3 items-center h-20 sm:h-24">
+
+        <!-- العمود الأيمن: القائمة الرئيسية + زر الموبايل -->
+        <div class="flex items-center justify-start">
+          <!-- زر قائمة الموبايل -->
+          <button id="mobile-menu-btn" aria-label="القائمة" class="lg:hidden p-2.5 rounded-xl text-olive hover:bg-sand transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h10" />
+            </svg>
+          </button>
+
+          <!-- روابط الكمبيوتر -->
+          <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-charcoal/85">
+            <a href="#hero" class="text-olive border-b-2 border-gold pb-1 transition">الرئيسية</a>
+            <a href="#products" class="hover:text-olive transition">المنتجات</a>
+            <a href="#bundle" class="hover:text-olive transition">باقة التوفير</a>
+            <a href="#membership" class="hover:text-olive transition flex items-center gap-1">
+              <span>عضوية Pro</span>
+              <span class="bg-gold/20 text-olive text-[10px] px-1.5 py-0.5 rounded-full font-bold">VIP</span>
+            </a>
+            <a href="#trust" class="hover:text-olive transition">لماذا أوريليا؟</a>
+          </nav>
+        </div>
+
+        <!-- العمود الأوسط: شعار البراند (Logo) -->
+        <div class="flex justify-center">
+          <a href="#hero" class="group flex flex-col items-center text-center">
+            <div class="flex items-center gap-1.5">
+              <!-- أيقونة ورقة نباتية ذهبية -->
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gold transition-transform duration-300 group-hover:rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.5-3-7-7.5-7-12 0-2.5 1.5-5 7-7 5.5 2 7 4.5 7 7 0 4.5-2.5 9-7 12z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V8m0 5l-3.5-3.5M12 15l3.5-3.5" />
+              </svg>
+              <span class="font-en-serif text-2xl sm:text-3xl font-bold tracking-[0.14em] text-olive uppercase">
+                AURRELIA
+              </span>
+            </div>
+            <span class="font-en-sans text-[9px] sm:text-[10px] tracking-[0.38em] text-gold font-semibold uppercase -mt-1">
+              NATURALS
+            </span>
+          </a>
+        </div>
+
+        <!-- العمود الأيسر: البحث الفوري + الحساب + السلة الجانبية -->
+        <div class="flex items-center justify-end gap-1.5 sm:gap-3">
+          <!-- زر البحث الفوري -->
+          <button id="search-toggle-btn" aria-label="بحث" class="p-2.5 rounded-full text-charcoal hover:bg-sand hover:text-olive transition" title="بحث سريع">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </button>
+
+          <!-- زر حساب العميل / العضوية -->
+          <button onclick="openProModal()" aria-label="حساب العميل" class="hidden sm:flex p-2.5 rounded-full text-charcoal hover:bg-sand hover:text-olive transition" title="حسابي وعضوية Pro">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </button>
+
+          <!-- زر السلة الجانبية (AJAX Cart) -->
+          <button id="cart-toggle-btn" aria-label="سلة التسوق" class="relative flex items-center gap-2 bg-olive text-white px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full hover:bg-olive-dark transition shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span id="header-cart-total" class="hidden md:inline text-xs font-bold font-en-sans">0 ج.م</span>
+            <span id="cart-count-badge" class="bg-gold text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+              0
+            </span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- شريط البحث الفوري المنسدل (AJAX Search Bar) -->
+    <div id="search-bar-drawer" class="hidden border-t border-borderSand bg-white px-4 py-4 shadow-md">
+      <div class="max-w-2xl mx-auto">
+        <div class="relative">
+          <input
+            type="text"
+            id="live-search-input"
+            placeholder="ابحثي عن: سيروم البشرة، سيروم الشعر، Make It Count، الباقة..."
+            class="w-full bg-cream border border-borderSand rounded-2xl py-3 pr-11 pl-4 text-sm focus:outline-none focus:border-olive"
+          />
+          <svg class="w-5 h-5 text-charcoal/50 absolute right-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+        </div>
+        <div id="search-results-box" class="mt-3 space-y-2"></div>
+      </div>
+    </div>
+
+    <!-- قائمة الموبايل المنسدلة -->
+    <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-borderSand px-6 py-5 space-y-3 shadow-lg">
+      <a href="#hero" onclick="closeMobileMenu()" class="block py-2 font-bold text-olive">الرئيسية</a>
+      <a href="#products" onclick="closeMobileMenu()" class="block py-2 font-medium text-charcoal hover:text-olive">المنتجات (Make It Count)</a>
+      <a href="#bundle" onclick="closeMobileMenu()" class="block py-2 font-medium text-charcoal hover:text-olive">باقة التوفير المزدوجة</a>
+      <a href="#membership" onclick="closeMobileMenu()" class="block py-2 font-medium text-charcoal hover:text-olive">عضوية Aurrelia Pro</a>
+      <a href="#trust" onclick="closeMobileMenu()" class="block py-2 font-medium text-charcoal hover:text-olive">معايير الجودة والثقة</a>
+    </div>
+  </header>
+
+  <!-- ==================== 3. البانر الرئيسي (Hero Section) ==================== -->
+  <section id="hero" class="relative overflow-hidden bg-gradient-to-b from-sand/70 via-cream to-cream pt-10 pb-16 sm:pt-16 sm:pb-24">
+    <!-- أشكال نباتية زخرفية في الخلفية -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-olive/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/2 -right-24 w-80 h-80 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <!-- المحتوى التسويقي (اليمين) -->
+        <div class="lg:col-span-6 text-center lg:text-right space-y-6">
+          <div class="inline-flex items-center gap-2 bg-white border border-borderSand px-4 py-1.5 rounded-full shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+            <span class="text-xs sm:text-sm font-semibold text-olive">
+              تركيبة نباتية نقية 100% — للعناية الفائقة بالبشرة والشعر
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-olive leading-[1.22]">
+            كل قطرة تصنع الفرق..
+            <span class="block text-gold mt-1">ابدئي روتينك مع <span class="font-en-serif italic tracking-wide">Make It Count</span></span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-charcoal/80 leading-relaxed max-w-xl mx-auto lg:mx-0">
+            في <strong class="text-olive">Aurrelia Naturals</strong>، ابتكرنا تركيبتين مركزتين بمستخلصات طبيعية مدروسة بعناية؛ لتمنح بشرتك إشراقة صحية وشعرك كثافة ولمعاناً يدوم دون أي مواد كيميائية ضارة.
+          </p>
+
+          <!-- أزرار الدعوة لاتخاذ إجراء (CTAs) -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a href="#products" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-olive text-white font-bold px-8 py-4 rounded-2xl hover:bg-olive-dark transition shadow-lg shadow-olive/20">
+              <span>تسوقي المجموعة الآن</span>
+              <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="#bundle" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-olive border border-olive/25 font-bold px-7 py-4 rounded-2xl hover:bg-sand transition">
+              <span>اكتشفي باقة التوفير (خصم 15%)</span>
+            </a>
+          </div>
+
+          <!-- إحصائيات سريعة مصغرة -->
+          <div class="pt-4 flex items-center justify-center lg:justify-start gap-6 sm:gap-10 text-xs sm:text-sm text-charcoal/75 border-t border-borderSand/80">
+            <div>
+              <span class="block font-extrabold text-lg text-olive">100%</span>
+              <span>مستخلصات نباتية</span>
+            </div>
+            <div class="h-8 w-px bg-borderSand"></div>
+            <div>
+              <span class="block font-extrabold text-lg text-olive">0%</span>
+              <span>بارابين أو سيليكون</span>
+            </div>
+            <div class="h-8 w-px bg-borderSand"></div>
+            <div>
+              <span class="block font-extrabold text-lg text-gold">4.9 ★</span>
+              <span>تقييم عملائنا</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- العرض البصري للمنتجين (اليسار - Mockup احترافي يوضح للديزاينر شكل البانر) -->
+        <div class="lg:col-span-6">
+          <div class="relative mx-auto max-w-lg bg-gradient-to-tr from-[#EAE4D7] via-[#F5F1E8] to-white rounded-[2.5rem] p-6 sm:p-10 border border-borderSand shadow-xl">
+            <!-- شارة توضيحية -->
+            <div class="absolute top-5 left-5 bg-white/90 backdrop-blur-sm border border-gold/30 px-3.5 py-1.5 rounded-full text-xs font-bold text-olive shadow-xs">
+              Duo Signature Collection
+            </div>
+
+            <!-- رسم توضيحي فاخر للعبوتين جنباً إلى جنب -->
+            <div class="flex items-end justify-center gap-4 sm:gap-8 pt-8 pb-4">
+
+              <!-- عبوة 1: سيروم البشرة Make It Count Skin -->
+              <div class="flex flex-col items-center group cursor-pointer" onclick="document.getElementById('product-skin').scrollIntoView({behavior:'smooth'})">
+                <div class="relative w-32 sm:w-40 transition-transform duration-500 group-hover:-translate-y-2 bottle-shadow">
+                  <svg viewBox="0 0 180 340" class="w-full h-auto">
+                    <!-- القطارة الذهبية -->
+                    <rect x="74" y="10" width="32" height="44" rx="14" fill="#D8CBB8" />
+                    <rect x="64" y="48" width="52" height="22" rx="4" fill="#B89B5E" />
+                    <rect x="68" y="70" width="44" height="10" rx="2" fill="#9A7E43" />
+                    <!-- جسم الزجاجة المثلجة (Frosted Glass) -->
+                    <rect x="34" y="80" width="112" height="235" rx="24" fill="#FFFFFF" fill-opacity="0.92" stroke="#E2DACB" stroke-width="2" />
+                    <rect x="40" y="92" width="100" height="215" rx="20" fill="#F6F1E7" />
+                    <!-- ملصق البراند -->
+                    <rect x="42" y="135" width="96" height="145" rx="8" fill="#FAF9F6" stroke="#D9C7A3" stroke-width="1" />
+                    <text x="90" y="160" text-anchor="middle" fill="#2F3E32" font-family="Cormorant Garamond, serif" font-size="12" font-weight="bold" letter-spacing="2">AURRELIA</text>
+                    <text x="90" y="171" text-anchor="middle" fill="#B89B5E" font-family="Plus Jakarta Sans, sans-serif" font-size="6" letter-spacing="2.5">NATURALS</text>
+                    <line x1="65" y1="180" x2="115" y2="180" stroke="#B89B5E" stroke-width="0.8" />
+                    <text x="90" y="203" text-anchor="middle" fill="#1F2421" font-family="Cormorant Garamond, serif" font-size="15" font-weight="bold">Make It</text>
+                    <text x="90" y="220" text-anchor="middle" fill="#1F2421" font-family="Cormorant Garamond, serif" font-size="15" font-weight="bold">Count</text>
+                    <rect x="62" y="232" width="56" height="16" rx="8" fill="#2F3E32" />
+                    <text x="90" y="243" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="bold" letter-spacing="1">SKIN SERUM</text>
+                    <text x="90" y="268" text-anchor="middle" fill="#6E736F" font-family="Plus Jakarta Sans, sans-serif" font-size="6.5">30ml / 1.0 fl.oz</text>
+                  </svg>
+                </div>
+                <span class="mt-3 text-xs font-bold text-olive bg-white px-3 py-1 rounded-full border border-borderSand">
+                  للبشرة • Skin
+                </span>
+              </div>
+
+              <!-- عبوة 2: سيروم الشعر Make It Count Hair -->
+              <div class="flex flex-col items-center group cursor-pointer" onclick="document.getElementById('product-hair').scrollIntoView({behavior:'smooth'})">
+                <div class="relative w-32 sm:w-40 transition-transform duration-500 group-hover:-translate-y-2 bottle-shadow">
+                  <svg viewBox="0 0 180 340" class="w-full h-auto">
+                    <!-- الغطاء الذهبي -->
+                    <rect x="74" y="8" width="32" height="44" rx="14" fill="#2F3E32" />
+                    <rect x="64" y="46" width="52" height="22" rx="4" fill="#B89B5E" />
+                    <rect x="68" y="68" width="44" height="10" rx="2" fill="#9A7E43" />
+                    <!-- جسم الزجاجة الزيتونية الفاخرة -->
+                    <rect x="32" y="78" width="116" height="237" rx="24" fill="#2F3E32" />
+                    <rect x="38" y="86" width="16" height="218" rx="8" fill="#FFFFFF" fill-opacity="0.08" />
+                    <!-- ملصق البراند -->
+                    <rect x="42" y="135" width="96" height="145" rx="8" fill="#FAF9F6" />
+                    <text x="90" y="160" text-anchor="middle" fill="#2F3E32" font-family="Cormorant Garamond, serif" font-size="12" font-weight="bold" letter-spacing="2">AURRELIA</text>
+                    <text x="90" y="171" text-anchor="middle" fill="#B89B5E" font-family="Plus Jakarta Sans, sans-serif" font-size="6" letter-spacing="2.5">NATURALS</text>
+                    <line x1="65" y1="180" x2="115" y2="180" stroke="#B89B5E" stroke-width="0.8" />
+                    <text x="90" y="203" text-anchor="middle" fill="#1F2421" font-family="Cormorant Garamond, serif" font-size="15" font-weight="bold">Make It</text>
+                    <text x="90" y="220" text-anchor="middle" fill="#1F2421" font-family="Cormorant Garamond, serif" font-size="15" font-weight="bold">Count</text>
+                    <rect x="62" y="232" width="56" height="16" rx="8" fill="#B89B5E" />
+                    <text x="90" y="243" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="bold" letter-spacing="1">HAIR ELIXIR</text>
+                    <text x="90" y="268" text-anchor="middle" fill="#6E736F" font-family="Plus Jakarta Sans, sans-serif" font-size="6.5">50ml / 1.7 fl.oz</text>
+                  </svg>
+                </div>
+                <span class="mt-3 text-xs font-bold text-white bg-olive px-3 py-1 rounded-full">
+                  للشعر • Hair
+                </span>
+              </div>
+
+            </div>
+
+            <!-- شريط سفلي داخل الكارت -->
+            <div class="mt-4 bg-white/85 backdrop-blur-xs rounded-2xl p-3.5 border border-borderSand flex items-center justify-between text-xs sm:text-sm">
+              <div>
+                <p class="font-bold text-olive">المجموعة الكاملة (بشرة + شعر)</p>
+                <p class="text-charcoal/70 text-xs">احصلي على المنتجين معاً بخصم 15%</p>
+              </div>
+              <button onclick="addToCart('bundle')" class="bg-gold text-white font-bold px-4 py-2 rounded-xl hover:bg-olive transition shrink-0">
+                اطلبي الباقة • 790 ج.م
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. التصنيفات السريعة (Quick Categories) ==================== -->
+  <section class="py-12 sm:py-16 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold tracking-widest text-gold uppercase">تصفحي حسب احتياجك</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-olive mt-1">أقسام العناية المتخصصة</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        <!-- تصنيف 1: البشرة -->
+        <a href="#product-skin" class="group bg-white border border-borderSand rounded-3xl p-6 text-center hover:border-gold hover:shadow-lg transition-all duration-300">
+          <div class="w-20 h-20 mx-auto rounded-full bg-sand flex items-center justify-center text-olive group-hover:bg-olive group-hover:text-white transition-colors">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-olive">العناية بالبشرة</h3>
+          <p class="text-xs text-charcoal/70 mt-1 font-en-sans">Make It Count — Skin</p>
+          <span class="inline-block mt-3 text-xs font-bold text-gold group-hover:translate-x-[-4px] transition-transform">اكتشفي المنتج ←</span>
+        </a>
+
+        <!-- تصنيف 2: الشعر -->
+        <a href="#product-hair" class="group bg-white border border-borderSand rounded-3xl p-6 text-center hover:border-gold hover:shadow-lg transition-all duration-300">
+          <div class="w-20 h-20 mx-auto rounded-full bg-sand flex items-center justify-center text-olive group-hover:bg-olive group-hover:text-white transition-colors">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-olive">العناية بالشعر</h3>
+          <p class="text-xs text-charcoal/70 mt-1 font-en-sans">Make It Count — Hair</p>
+          <span class="inline-block mt-3 text-xs font-bold text-gold group-hover:translate-x-[-4px] transition-transform">اكتشفي المنتج ←</span>
+        </a>
+
+        <!-- تصنيف 3: الباقات -->
+        <a href="#bundle" class="group bg-white border border-borderSand rounded-3xl p-6 text-center hover:border-gold hover:shadow-lg transition-all duration-300 relative overflow-hidden">
+          <span class="absolute top-3 left-3 bg-gold text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">وفر 15%</span>
+          <div class="w-20 h-20 mx-auto rounded-full bg-gold/15 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-white transition-colors">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-olive">الباقات الموفرة</h3>
+          <p class="text-xs text-charcoal/70 mt-1">روتين البشرة والشعر معاً</p>
+          <span class="inline-block mt-3 text-xs font-bold text-gold group-hover:translate-x-[-4px] transition-transform">اطلبي الباقة ←</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. عرض المنتجين بتفاصيلهم (Product Showcase) ==================== -->
+  <section id="products" class="py-14 sm:py-20 bg-sand/40 border-y border-borderSand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+
+      <!-- عنوان القسم -->
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-bold tracking-widest text-gold uppercase font-en-sans">SIGNATURE FORMULAS</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-olive mt-2">
+          مجموعة <span class="font-en-serif italic text-gold">Make It Count</span>
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal/75 mt-3">
+          منتجان أساسيان صُمما بتركيز عالٍ ليغنيكِ عن عشرات الخطوات المعقدة. اختاري ما يناسبكِ أو اجمعيهما لنتيجة متكاملة.
+        </p>
+      </div>
+
+      <!-- ===== المنتج الأول: سيروم البشرة (Make It Count - Skin) ===== -->
+      <div id="product-skin" class="bg-white rounded-[2rem] border border-borderSand p-6 sm:p-10 lg:p-12 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+          <!-- صورة المنتج 1 -->
+          <div class="lg:col-span-5 bg-gradient-to-br from-sand via-cream to-gold-soft rounded-3xl p-8 flex flex-col items-center justify-center relative border border-borderSand/60">
+            <span class="absolute top-4 right-4 bg-olive text-white text-xs font-bold px-3 py-1 rounded-full">
+              الأكثر طلباً للبشرة
+            </span>
+            <div class="w-44 sm:w-52 py-4 bottle-shadow">
+              <svg viewBox="0 0 180 340" class="w-full h-auto">
+                <rect x="74" y="10" width="32" height="44" rx="14" fill="#D8CBB8" />
+                <rect x="64" y="48" width="52" height="22" rx="4" fill="#B89B5E" />
+                <rect x="68" y="70" width="44" height="10" rx="2" fill="#9A7E43" />
+                <rect x="34" y="80" width="112" height="235" rx="24" fill="#FFFFFF" stroke="#E2DACB" stroke-width="2" />
+                <rect x="40" y="92" width="100" height="215" rx="20" fill="#F6F1E7" />
+                <rect x="42" y="135" width="96" height="145" rx="8" fill="#FAF9F6" stroke="#D9C7A3" stroke-width="1" />
+                <text x="90" y="160" text-anchor="middle" fill="#2F3E32" font-family="Cormorant Garamond, serif" font-size="12" font-weight="bold" letter-spacing="2">AURRELIA</text>
+                <text x="90" y="171" text-anchor="middle" fill="#B89B5E" font-family="Plus Jakarta Sans, sans-serif" font-size="6" letter-spacing="2.5">NATURALS</text>
+                <line x1="65" y1="180" x2="115" y2="180" stroke="#B89B5E" stroke-width="0.8" />
+                <text x="90" y="203" text-anchor="middle" fill="#1F2421" font-family="Cormorant Garamond, serif" font-size="15" font-weight="bold">Make It</text>
+                <text x="90" y="220" text-anchor="middle" fill="#1F2421" font-family="Cormorant Garamond, serif" font-size="15" font-weight="bold">Count</text>
+                <rect x="62" y="232" width="56" height="16" rx="8" fill="#2F3E32" />
+                <text x="90" y="243" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="bold" letter-spacing="1">SKIN SERUM</text>
+                <text x="90" y="268" text-anchor="middle" fill="#6E736F" font-family="Plus Jakarta Sans, sans-serif" font-size="6.5">30ml / 1.0 fl.oz</text>
+              </svg>
+            </div>
+            <div class="flex items-center gap-2 mt-2 text-xs text-charcoal/70">
+              <span>الحجم: 30 مل</span>
+              <span>•</span>
+              <span>يكفي 45 - 60 يوم</span>
+            </div>
+          </div>
+
+          <!-- تفاصيل المنتج 1 -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-gold bg-gold-soft px-3 py-1 rounded-full font-en-sans">
+                Skin Care Edition
+              </span>
+              <div class="flex items-center text-gold text-sm">
+                ★★★★★ <span class="text-charcoal/60 text-xs mr-1.5">(48 تقييم)</span>
+              </div>
+            </div>
+
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-olive">
+              سيروم النضارة والترطيب العميق — <span class="font-en-serif italic text-gold">Make It Count (Skin)</span>
+            </h3>
+
+            <p class="text-charcoal/80 text-sm sm:text-base leading-relaxed">
+              تركيبة نباتية خفيفة سريعة الامتصاص غنية بالهيالورونيك الطبيعي ومضادات الأكسدة؛ تعمل على تجديد خلايا البشرة الباهتة، توحيد لونها، ومنحها امتلاءً وإشراقة صحية طوال اليوم دون انسداد المسام.
+            </p>
+
+            <!-- أبرز 3 فوائد -->
+            <ul class="space-y-3 pt-1">
+              <li class="flex items-start gap-3 text-sm sm:text-base">
+                <span class="w-6 h-6 rounded-full bg-olive/10 text-olive flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <span><strong>ترطيب عميق يدوم 24 ساعة:</strong> يمتص فوراً ولا يترك أي أثر دهني على البشرة.</span>
+              </li>
+              <li class="flex items-start gap-3 text-sm sm:text-base">
+                <span class="w-6 h-6 rounded-full bg-olive/10 text-olive flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <span><strong>توحيد اللون واستعادة النضارة:</strong> يقلل من آثار الإجهاد والتصبغات الخفيفة.</span>
+              </li>
+              <li class="flex items-start gap-3 text-sm sm:text-base">
+                <span class="w-6 h-6 rounded-full bg-olive/10 text-olive flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <span><strong>آمن للبشرة الحساسة:</strong> خالٍ تماماً من البارابين، الكحول، والعطور الصناعية.</span>
+              </li>
+            </ul>
+
+            <!-- السعر وسعر الأعضاء -->
+            <div class="bg-cream border border-borderSand rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="text-xs text-charcoal/60 block">السعر العادي</span>
+                <span class="text-2xl font-extrabold text-olive">450 ج.م</span>
+              </div>
+              <div class="bg-gold-soft border border-gold/40 px-4 py-2 rounded-xl">
+                <span class="text-[11px] font-bold text-olive block">سعر أعضاء Aurrelia Pro (خصم 20%)</span>
+                <span class="text-lg font-extrabold text-gold">360 ج.م فقط</span>
+              </div>
+            </div>
+
+            <!-- اختيار الكمية وزر الإضافة للسلة -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <div class="flex items-center border border-borderSand rounded-2xl bg-cream px-2 py-1.5">
+                <button onclick="changeProductQty('skin', -1)" class="w-9 h-9 rounded-xl hover:bg-white font-bold text-lg text-olive transition">-</button>
+                <span id="qty-skin" class="w-10 text-center font-bold text-base">1</span>
+                <button onclick="changeProductQty('skin', 1)" class="w-9 h-9 rounded-xl hover:bg-white font-bold text-lg text-olive transition">+</button>
+              </div>
+
+              <button onclick="addToCart('skin')" class="flex-1 sm:flex-initial bg-olive text-white font-bold px-8 py-4 rounded-2xl hover:bg-olive-dark transition shadow-md flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <span>أضيفي إلى السلة</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== المنتج الثاني: سيروم الشعر (Make It Count - Hair) ===== -->
+      <div id="product-hair" class="bg-white rounded-[2rem] border border-borderSand p-6 sm:p-10 lg:p-12 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+          <!-- تفاصيل المنتج 2 (تظهر يميناً على الكمبيوتر للتنويع البصري) -->
+          <div class="lg:col-span-7 order-2 lg:order-1 space-y-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-olive bg-olive/10 px-3 py-1 rounded-full font-en-sans">
+                Hair Care Edition
+              </span>
+              <div class="flex items-center text-gold text-sm">
+                ★★★★★ <span class="text-charcoal/60 text-xs mr-1.5">(54 تقييم)</span>
+              </div>
+            </div>
+
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-olive">
+              إكسير تغذية وتكثيف الشعر — <span class="font-en-serif italic text-gold">Make It Count (Hair)</span>
+            </h3>
+
+            <p class="text-charcoal/80 text-sm sm:text-base leading-relaxed">
+              إكسير نباتي متطور مدعم بالزيوت الطبيعية النقية (إكليل الجبل، الأرجان، وفيتامين E) لتقوية بصيلات الشعر من الجذور، تقليل التساقط بوضوح، ومنح الشعر نعومة ولمعاناً فائقاً بدون ملمس دهني ثقيل.
+            </p>
+
+            <!-- أبرز 3 فوائد -->
+            <ul class="space-y-3 pt-1">
+              <li class="flex items-start gap-3 text-sm sm:text-base">
+                <span class="w-6 h-6 rounded-full bg-olive/10 text-olive flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <span><strong>تقوية البصيلات وتقليل التساقط:</strong> يحفز الدورة الدموية في فروة الرأس لنمو صحي.</span>
+              </li>
+              <li class="flex items-start gap-3 text-sm sm:text-base">
+                <span class="w-6 h-6 rounded-full bg-olive/10 text-olive flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <span><strong>قضاء فوري على الهيشان والتقصف:</strong> يغلف الشعرة بطبقة حماية طبيعية ناعمة.</span>
+              </li>
+              <li class="flex items-start gap-3 text-sm sm:text-base">
+                <span class="w-6 h-6 rounded-full bg-olive/10 text-olive flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <span><strong>تركيبة خفيفة غير دهنية:</strong> مناسب للاستخدام اليومي وعلى الشعر المصبوغ والمعالج.</span>
+              </li>
+            </ul>
+
+            <!-- السعر وسعر الأعضاء -->
+            <div class="bg-cream border border-borderSand rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="text-xs text-charcoal/60 block">السعر العادي</span>
+                <span class="text-2xl font-extrabold text-olive">480 ج.م</span>
+              </div>
+              <div class="bg-gold-soft border border-gold/40 px-4 py-2 rounded-xl">
+                <span class="text-[11px] font-bold text-olive block">سعر أعضاء Aurrelia Pro (خصم 20%)</span>
+                <span class="text-lg font-extrabold text-gold">385 ج.م فقط</span>
+              </div>
+            </div>
+
+            <!-- اختيار الكمية وزر الإضافة للسلة -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <div class="flex items-center border border-borderSand rounded-2xl bg-cream px-2 py-1.5">
+                <button onclick="changeProductQty('hair', -1)" class="w-9 h-9 rounded-xl hover:bg-white font-bold text-lg text-olive transition">-</button>
+                <span id="qty-hair" class="w-10 text-center font-bold text-base">1</span>
+                <button onclick="changeProductQty('hair', 1)" class="w-9 h-9 rounded-xl hover:bg-white font-bold text-lg text-olive transition">+</button>
+              </div>
+
+              <button onclick="addToCart('hair')" class="flex-1 sm:flex-initial bg-olive text-white font-bold px-8 py-4 rounded-2xl hover:bg-olive-dark transition shadow-md flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <span>أضيفي إلى السلة</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- صورة المنتج 2 -->
+          <div class="lg:col-span-5 order-1 lg:order-2 bg-gradient-to-br from-olive/10 via-sand to-cream rounded-3xl p-8 flex flex-col items-center justify-center relative border border-borderSand/60">
+            <span class="absolute top-4 right-4 bg-gold text-white text-xs font-bold px-3 py-1 rounded-full">
+              تركيبة مركزة للشعر
+            </span>
+            <div class="w-44 sm:w-52 py-4 bottle-shadow">
+              <svg viewBox="0 0 180 340" class="w-full h-auto">
+                <rect x="74" y="8" width="32" height="44" rx="14" fill="#2F3E32" />
+                <rect x="64" y="46" width="52" height="22" rx="4" fill="#B89B5E" />
+                <rect x="68" y="68" width="44" height="10" rx="2" fill="#9A7E43" />
+                <rect x="32" y="78" width="116" height="237" rx="24" fill="#2F3E32" />
+                <rect x="38" y="86" width="16" height="218" rx="8" fill="#FFFFFF" fill-opacity="0.08" />
+                <rect x="42" y="135" width="96" height="145" rx="8" fill="#FAF9F6" />
+                <text x="90" y="160" text-anchor="middle" fill="#2F3E32" font-family="Cormorant Garamond, serif" font-size="12" font-weight="bold" letter-spacing="2">AURRELIA</text>
+                <text x="90" y="171" text-anchor="middle" fill="#B89B5E" font-family="Plus Jakarta Sans, sans-serif" font-size="6" letter-spacing="2.5">NATURALS</text>
+                <line x1="65" y1="180" x2="115" y2="180" stroke="#B89B5E" stroke-width="0.8" />
+                <text x="90" y="203" text-anchor="middle" fill="#1F2421" font-family="Cormorant Garamond, serif" font-size="15" font-weight="bold">Make It</text>
+                <text x="90" y="220" text-anchor="middle" fill="#1F2421" font-family="Cormorant Garamond, serif" font-size="15" font-weight="bold">Count</text>
+                <rect x="62" y="232" width="56" height="16" rx="8" fill="#B89B5E" />
+                <text x="90" y="243" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="bold" letter-spacing="1">HAIR ELIXIR</text>
+                <text x="90" y="268" text-anchor="middle" fill="#6E736F" font-family="Plus Jakarta Sans, sans-serif" font-size="6.5">50ml / 1.7 fl.oz</text>
+              </svg>
+            </div>
+            <div class="flex items-center gap-2 mt-2 text-xs text-charcoal/70">
+              <span>الحجم: 50 مل</span>
+              <span>•</span>
+              <span>يكفي 60 يوم</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 6. قسم الباقة الموفرة (Frequently Bought Together Bundle) ==================== -->
+  <section id="bundle" class="py-16 sm:py-24 bg-cream">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white border-2 border-gold/40 rounded-[2.5rem] p-6 sm:p-10 lg:p-14 shadow-xl relative overflow-hidden">
+        <!-- شارة زاوية -->
+        <div class="inline-flex items-center gap-2 bg-gold text-white text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-6">
+          <span>عرض الباقة المزدوجة • وفري 140 ج.م فوراً</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- شرح الباقة -->
+          <div class="lg:col-span-7 space-y-4">
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-olive leading-tight">
+              الروتين المتكامل: باقة <span class="font-en-serif italic text-gold">Make It Count</span> للبشرة والشعر
+            </h2>
+            <p class="text-charcoal/80 text-sm sm:text-base leading-relaxed">
+              لأن جمالكِ يكتمل بالعناية المتوازنة ببشرتكِ وشعركِ معاً؛ جمعنا لكِ المنتجين في باقة واحدة بخصم خاص <strong>15%</strong> لتبدئي روتينكِ اليومي بأفضل قيمة.
+            </p>
+
+            <!-- محتويات الباقة -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div class="flex items-center gap-3 bg-cream p-3.5 rounded-2xl border border-borderSand">
+                <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center font-bold text-olive border border-borderSand shrink-0">1</div>
+                <div>
+                  <p class="text-sm font-bold text-olive">Make It Count — Skin</p>
+                  <p class="text-xs text-charcoal/60">سيروم البشرة (30 مل)</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 bg-cream p-3.5 rounded-2xl border border-borderSand">
+                <div class="w-10 h-10 rounded-xl bg-olive text-white flex items-center justify-center font-bold shrink-0">2</div>
+                <div>
+                  <p class="text-sm font-bold text-olive">Make It Count — Hair</p>
+                  <p class="text-xs text-charcoal/60">إكسير الشعر (50 مل)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- صندوق السعر والطلب السريع للباقة -->
+          <div class="lg:col-span-5 bg-sand/70 border border-borderSand rounded-3xl p-6 sm:p-8 text-center space-y-4">
+            <span class="text-xs font-bold text-olive uppercase tracking-wider">إجمالي قيمة المنتجين منفصلين</span>
+            <div class="flex items-center justify-center gap-3">
+              <span class="text-lg text-charcoal/50 line-through font-bold">930 ج.م</span>
+              <span class="bg-olive text-white text-xs font-bold px-2.5 py-1 rounded-full">خصم 15%</span>
+            </div>
+            <div class="text-4xl font-extrabold text-olive">
+              790 <span class="text-lg font-bold">ج.م</span>
+            </div>
+            <p class="text-xs text-charcoal/70">
+              + احصلي على <strong>79 نقطة ولاء</strong> عند شراء هذه الباقة!
+            </p>
+            <button onclick="addToCart('bundle')" class="w-full bg-olive text-white font-bold py-4 px-6 rounded-2xl hover:bg-olive-dark transition shadow-lg shadow-olive/20 flex items-center justify-center gap-2">
+              <span>أضيفي الباقة الكاملة للسلة</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. بانر عضوية Pro ونقاط الولاء (Pro Membership & WPLoyalty) ==================== -->
+  <section id="membership" class="py-12 sm:py-16 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-olive text-white rounded-[2.5rem] p-8 sm:p-12 lg:p-16 relative overflow-hidden shadow-2xl">
+        <!-- زخرفة ذهبية خلفية -->
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full border border-gold/20 pointer-events-none"></div>
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-gold/10 blur-2xl pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          <div class="lg:col-span-8 space-y-5">
+            <div class="inline-flex items-center gap-2 bg-white/10 border border-gold/40 px-4 py-1.5 rounded-full text-gold-light text-xs font-bold">
+              <span>برنامج العضويات والمكافآت • AURRELIA PRO</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-4xl font-extrabold leading-snug">
+              انضمي إلى عضوية <span class="text-gold-light font-en-serif italic">Aurrelia Pro</span>
+              <span class="block text-white/95 mt-1">واحصلي على خصم 20% دائم + نقاط على كل طلب</span>
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <span class="text-gold-light font-extrabold text-xl block mb-1">20% خصم</span>
+                <p class="text-xs text-white/80 leading-relaxed">سعر خاص ومخفض للأعضاء على جميع المنتجات والباقات طوال العام.</p>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <span class="text-gold-light font-extrabold text-xl block mb-1">نقاط ولاء</span>
+                <p class="text-xs text-white/80 leading-relaxed">كل 10 جنيهات = نقطة، وكل 100 نقطة تمنحك خصم 50 جنيه فوري.</p>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                <span class="text-gold-light font-extrabold text-xl block mb-1">أولوية VIP</span>
+                <p class="text-xs text-white/80 leading-relaxed">وصول مبكر للإصدارات الجديدة وهدايا مجانية مع الطلبات.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col items-center lg:items-end justify-center space-y-4">
+            <div class="bg-gradient-to-br from-gold to-[#9A7E43] text-white p-6 rounded-3xl w-full max-w-xs shadow-xl border border-white/20">
+              <div class="flex justify-between items-center mb-6">
+                <span class="font-en-serif font-bold tracking-widest text-sm">AURRELIA PRO</span>
+                <span class="text-[10px] bg-black/20 px-2.5 py-0.5 rounded-full">VIP CARD</span>
+              </div>
+              <p class="text-xs text-white/90">اشتراك سنوي رمزي أو مجاني عند تخطي 1500 ج.م مشتريات</p>
+              <button onclick="openProModal()" class="mt-5 w-full bg-white text-olive font-bold py-3 rounded-xl text-sm hover:bg-cream transition shadow-sm">
+                اكتشفي تفاصيل العضوية
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. عوامل الثقة (WoodMart Trust Badges) ==================== -->
+  <section id="trust" class="py-14 sm:py-20 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- عنصر ثقة 1 -->
+        <div class="bg-white border border-borderSand rounded-3xl p-6 text-center hover:shadow-md transition">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-olive/10 text-olive flex items-center justify-center mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 21c-4.5-3-7-7.5-7-12 0-2.5 1.5-5 7-7 5.5 2 7 4.5 7 7 0 4.5-2.5 9-7 12z" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-olive text-base">مكونات طبيعية 100%</h3>
+          <p class="text-xs text-charcoal/70 mt-1.5 leading-relaxed">مستخلصات نباتية نقية خالية من البارابين والسلفات والزيوت المعدنية.</p>
+        </div>
+
+        <!-- عنصر ثقة 2 -->
+        <div class="bg-white border border-borderSand rounded-3xl p-6 text-center hover:shadow-md transition">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-olive/10 text-olive flex items-center justify-center mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-olive text-base">مرخص ومختبر معملياً</h3>
+          <p class="text-xs text-charcoal/70 mt-1.5 leading-relaxed">تركيبات مطابقة لأعلى معايير الجودة والسلامة ومختبرة على البشرة.</p>
+        </div>
+
+        <!-- عنصر ثقة 3 -->
+        <div class="bg-white border border-borderSand rounded-3xl p-6 text-center hover:shadow-md transition">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-olive/10 text-olive flex items-center justify-center mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-olive text-base">شحن سريع ومؤمّن</h3>
+          <p class="text-xs text-charcoal/70 mt-1.5 leading-relaxed">توصيل سريع لباب البيت خلال 2 إلى 4 أيام عمل لجميع المحافظات.</p>
+        </div>
+
+        <!-- عنصر ثقة 4 -->
+        <div class="bg-white border border-borderSand rounded-3xl p-6 text-center hover:shadow-md transition">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-olive/10 text-olive flex items-center justify-center mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+            </svg>
+          </div>
+          <h3 class="font-bold text-olive text-base">دفع مرن وآمن</h3>
+          <p class="text-xs text-charcoal/70 mt-1.5 leading-relaxed">إمكانية الدفع نقداً عند الاستلام أو بالبطاقة البنكية والمحافظ الإلكترونية.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. الفوتر (Footer) ==================== -->
+  <footer class="bg-olive-dark text-white/85 pt-14 pb-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+
+        <!-- عن البراند -->
+        <div class="space-y-4">
+          <div>
+            <span class="font-en-serif text-2xl font-bold tracking-[0.15em] text-white block">AURRELIA</span>
+            <span class="font-en-sans text-[10px] tracking-[0.35em] text-gold-light uppercase block">NATURALS</span>
+          </div>
+          <p class="text-xs sm:text-sm text-white/70 leading-relaxed">
+            علامة تجارية متخصصة في ابتكار مستحضرات العناية الطبيعية بالبشرة والشعر بتركيبات مركزة ونقية تجعل كل قطرة تصنع فرقاً حقيقياً.
+          </p>
+        </div>
+
+        <!-- روابط سريعة -->
+        <div>
+          <h4 class="font-bold text-white mb-4 text-sm">روابط سريعة</h4>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-white/70">
+            <li><a href="#product-skin" class="hover:text-gold-light transition">Make It Count — سيروم البشرة</a></li>
+            <li><a href="#product-hair" class="hover:text-gold-light transition">Make It Count — إكسير الشعر</a></li>
+            <li><a href="#bundle" class="hover:text-gold-light transition">الباقة المزدوجة (خصم 15%)</a></li>
+            <li><a href="#membership" class="hover:text-gold-light transition">برنامج عضوية Pro ونقاط الولاء</a></li>
+          </ul>
+        </div>
+
+        <!-- خدمة العملاء -->
+        <div>
+          <h4 class="font-bold text-white mb-4 text-sm">خدمة العملاء</h4>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-white/70">
+            <li><a href="#trust" class="hover:text-gold-light transition">سياسة الشحن والتوصيل</a></li>
+            <li><a href="#trust" class="hover:text-gold-light transition">سياسة الاستبدال والاسترجاع</a></li>
+            <li><a href="#trust" class="hover:text-gold-light transition">الأسئلة الشائعة</a></li>
+            <li><a href="#trust" class="hover:text-gold-light transition">تواصلي معنا</a></li>
+          </ul>
+        </div>
+
+        <!-- النشرة البريدية -->
+        <div>
+          <h4 class="font-bold text-white mb-4 text-sm">انضمي لعائلة أوريليا</h4>
+          <p class="text-xs text-white/70 mb-3 leading-relaxed">
+            اشتركي للحصول على خصم 10% على أول طلب ونصائح أسبوعية للعناية الطبيعية.
+          </p>
+          <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+            <input type="email" required placeholder="بريدك الإلكتروني" class="w-full bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-gold-light" />
+            <button type="submit" class="bg-gold text-white font-bold px-4 py-2.5 rounded-xl text-xs hover:bg-gold-light hover:text-olive transition shrink-0">
+              اشتركي
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+        <p>© 2026 Aurrelia Naturals. جميع الحقوق محفوظة.</p>
+        <p class="font-en-sans">Make It Count — Pure Botanical Care</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== السلة الجانبية التفاعلية (WoodMart Slide-Out Side Cart) ==================== -->
+  <div id="cart-backdrop" onclick="closeCart()" class="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="side-cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- رأس السلة -->
+    <div class="p-5 border-b border-borderSand flex items-center justify-between bg-cream">
+      <div class="flex items-center gap-2">
+        <h3 class="font-extrabold text-lg text-olive">سلة التسوق</h3>
+        <span id="drawer-cart-count" class="bg-olive text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+      </div>
+      <button onclick="closeCart()" class="p-2 rounded-full hover:bg-sand text-charcoal transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- شريط التقدم للشحن المجاني (ميزة WoodMart الشهيرة) -->
+    <div class="bg-sand/70 px-5 py-3.5 border-b border-borderSand">
+      <p id="free-shipping-text" class="text-xs font-semibold text-olive mb-2">
+        أضيفي منتجات بقيمة 1000 ج.م للحصول على شحن مجاني!
+      </p>
+      <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-borderSand">
+        <div id="free-shipping-bar" class="h-full bg-gold transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- محتوى السلة -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- يتم تعبئتها ديناميكياً عبر JS -->
+    </div>
+
+    <!-- ذيل السلة والإتمام -->
+    <div class="p-5 border-t border-borderSand bg-cream space-y-4">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-charcoal/75">المجموع الفرعي:</span>
+        <span id="cart-subtotal" class="text-xl font-extrabold text-olive">0 ج.م</span>
+      </div>
+      <p class="text-[11px] text-charcoal/60">
+        * ستحصلين على <strong id="cart-points-earned" class="text-olive">0 نقطة ولاء</strong> عند إتمام هذا الطلب.
+      </p>
+      <button onclick="handleCheckout()" class="w-full bg-olive text-white font-bold py-4 rounded-2xl hover:bg-olive-dark transition shadow-md">
+        إتمام الطلب الآن (Checkout)
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== نافذة تفاصيل عضوية Pro (Pro Modal) ==================== -->
+  <div id="pro-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-borderSand shadow-2xl relative">
+      <button onclick="closeProModal()" class="absolute top-5 left-5 p-2 rounded-full hover:bg-sand text-charcoal">
+        ✕
+      </button>
+      <span class="text-xs font-bold text-gold uppercase tracking-wider">AURRELIA PRO MEMBERSHIP</span>
+      <h3 class="text-2xl font-extrabold text-olive mt-1">كيف تعمل عضوية Pro ونقاط الولاء؟</h3>
+      <p class="text-sm text-charcoal/75 mt-2 leading-relaxed">
+        صممنا نظام العضويات في <strong>Aurrelia Naturals</strong> لمكافأة عملائنا الدائمين بأفضل الأسعار:
+      </p>
+
+      <div class="mt-5 space-y-3 text-sm">
+        <div class="bg-cream p-4 rounded-2xl border border-borderSand">
+          <p class="font-bold text-olive">1. أسعار خاصة للأعضاء (خصم 20%)</p>
+          <p class="text-xs text-charcoal/70 mt-1">سيروم البشرة يصبح بـ 360 ج.م بدلاً من 450 ج.م، وإكسير الشعر بـ 385 ج.م بدلاً من 480 ج.م.</p>
+        </div>
+        <div class="bg-cream p-4 rounded-2xl border border-borderSand">
+          <p class="font-bold text-olive">2. نظام النقاط الذكي (WPLoyalty)</p>
+          <p class="text-xs text-charcoal/70 mt-1">تجمعين نقطة مقابل كل 10 جنيهات تنفقينها، وتستبدلين كل 100 نقطة بخصم 50 جنيه على طلبك القادم.</p>
+        </div>
+      </div>
+
+      <button onclick="closeProModal(); showToast('تم تسجيل اهتمامك بعضوية Aurrelia Pro بنجاح! ✨')" class="mt-6 w-full bg-olive text-white font-bold py-3.5 rounded-2xl hover:bg-olive-dark transition">
+        انضمي الآن إلى عضوية Pro
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== إشعار تفاعلي عائم (Toast Notification) ==================== -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 bg-olive text-white px-5 py-3.5 rounded-2xl shadow-xl border border-gold/30 text-sm font-semibold transform translate-y-24 opacity-0 transition-all duration-300 flex items-center gap-2.5">
+    <span class="w-2.5 h-2.5 rounded-full bg-gold-light"></span>
+    <span id="toast-message">تمت الإضافة للسلة</span>
+  </div>
+
+  <!-- ==================== منطق التفاعل (JavaScript) ==================== -->
+  <script>
+    // بيانات المنتجات الأساسية في المتجر
+    const PRODUCTS = {
+      skin: {
+        id: 'skin',
+        name: 'Make It Count — سيروم البشرة (Skin)',
+        subtitle: 'ترطيب ونضارة • 30 مل',
+        price: 450,
+        badgeColor: 'bg-sand text-olive',
+      },
+      hair: {
+        id: 'hair',
+        name: 'Make It Count — إكسير الشعر (Hair)',
+        subtitle: 'تغذية وتكثيف • 50 مل',
+        price: 480,
+        badgeColor: 'bg-olive text-white',
+      },
+      bundle: {
+        id: 'bundle',
+        name: 'باقة Make It Count المزدوجة (بشرة + شعر)',
+        subtitle: 'خصم 15% • توفير 140 ج.م',
+        price: 790,
+        badgeColor: 'bg-gold text-white',
+      },
+    };
+
+    // حالة الكميات المختارة في الصفحة
+    const selectedQuantities = {
+      skin: 1,
+      hair: 1,
+    };
+
+    // حالة سلة التسوق
+    let cart = [];
+
+    // تغيير الكمية في بطاقة المنتج
+    function changeProductQty(productId, delta) {
+      const current = selectedQuantities[productId] || 1;
+      const updated = Math.max(1, current + delta);
+      selectedQuantities[productId] = updated;
+      document.getElementById(`qty-${productId}`).textContent = updated;
+    }
+
+    // إضافة منتج أو باقة للسلة
+    function addToCart(productId) {
+      const product = PRODUCTS[productId];
+      if (!product) return;
+
+      const qtyToAdd = selectedQuantities[productId] || 1;
+      const existingItem = cart.find((item) => item.id === productId);
+
+      if (existingItem) {
+        existingItem.qty += qtyToAdd;
+      } else {
+        cart.push({
+          ...product,
+          qty: qtyToAdd,
+        });
+      }
+
+      // إعادة ضبط العداد لـ 1 بعد الإضافة
+      if (selectedQuantities[productId]) {
+        selectedQuantities[productId] = 1;
+        document.getElementById(`qty-${productId}`).textContent = '1';
+      }
+
+      renderCart();
+      openCart();
+      showToast(`تمت إضافة "${product.name}" إلى السلة`);
+    }
+
+    // تعديل الكمية داخل السلة الجانبية
+    function updateCartItemQty(productId, delta) {
+      const item = cart.find((i) => i.id === productId);
+      if (!item) return;
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== productId);
+      }
+      renderCart();
+    }
+
+    // تحديث واجهة السلة وشريط الشحن المجاني
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const countBadge = document.getElementById('cart-count-badge');
+      const drawerCount = document.getElementById('drawer-cart-count');
+      const headerTotal = document.getElementById('header-cart-total');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const pointsEl = document.getElementById('cart-points-earned');
+      const shippingBar = document.getElementById('free-shipping-bar');
+      const shippingText = document.getElementById('free-shipping-text');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      countBadge.textContent = totalItems;
+      drawerCount.textContent = totalItems;
+      headerTotal.textContent = `${subtotal} ج.م`;
+      subtotalEl.textContent = `${subtotal} ج.م`;
+      pointsEl.textContent = `${Math.floor(subtotal / 10)} نقطة ولاء`;
+
+      // حساب شريط الشحن المجاني (الهدف 1000 ج.م)
+      const freeShippingTarget = 1000;
+      const progress = Math.min(100, (subtotal / freeShippingTarget) * 100);
+      shippingBar.style.width = `${progress}%`;
+
+      if (subtotal >= freeShippingTarget) {
+        shippingText.innerHTML = '🎉 مبروك! حصلتِ على <strong>شحن مجاني</strong> لهذا الطلب!';
+      } else {
+        const remaining = freeShippingTarget - subtotal;
+        shippingText.innerHTML = `أضيفي منتجات بقيمة <strong>${remaining} ج.م</strong> للحصول على شحن مجاني!`;
+      }
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <div class="w-16 h-16 mx-auto rounded-full bg-sand flex items-center justify-center text-olive/50">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <p class="font-bold text-olive">سلة التسوق فارغة حالياً</p>
+            <p class="text-xs text-charcoal/60">اكتشفي منتجات Make It Count للبشرة والشعر</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="flex items-center justify-between gap-3 bg-cream p-3.5 rounded-2xl border border-borderSand">
+            <div class="space-y-1">
+              <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full ${item.badgeColor}">
+                Aurrelia Naturals
+              </span>
+              <h4 class="text-sm font-bold text-olive">${item.name}</h4>
+              <p class="text-xs text-charcoal/65">${item.subtitle}</p>
+              <p class="text-sm font-extrabold text-gold">${item.price * item.qty} ج.م</p>
+            </div>
+            <div class="flex items-center gap-1.5 bg-white border border-borderSand rounded-xl p-1">
+              <button onclick="updateCartItemQty('${item.id}', -1)" class="w-7 h-7 rounded-lg hover:bg-sand font-bold text-olive">-</button>
+              <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+              <button onclick="updateCartItemQty('${item.id}', 1)" class="w-7 h-7 rounded-lg hover:bg-sand font-bold text-olive">+</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // فتح وإغلاق السلة الجانبية
+    function openCart() {
+      document.getElementById('cart-backdrop').classList.remove('hidden');
+      document.getElementById('side-cart-drawer').classList.remove('-translate-x-full');
+    }
+
+    function closeCart() {
+      document.getElementById('cart-backdrop').classList.add('hidden');
+      document.getElementById('side-cart-drawer').classList.add('-translate-x-full');
+    }
+
+    document.getElementById('cart-toggle-btn').addEventListener('click', openCart);
+
+    // التحكم في قائمة الموبايل
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenuDrawer.classList.toggle('hidden');
+    });
+    function closeMobileMenu() {
+      mobileMenuDrawer.classList.add('hidden');
+    }
+
+    // البحث الفوري (AJAX Search Simulation)
+    const searchToggleBtn = document.getElementById('search-toggle-btn');
+    const searchBarDrawer = document.getElementById('search-bar-drawer');
+    const liveSearchInput = document.getElementById('live-search-input');
+    const searchResultsBox = document.getElementById('search-results-box');
+
+    searchToggleBtn.addEventListener('click', () => {
+      searchBarDrawer.classList.toggle('hidden');
+      if (!searchBarDrawer.classList.contains('hidden')) {
+        liveSearchInput.focus();
+      }
+    });
+
+    liveSearchInput.addEventListener('input', (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      if (!query) {
+        searchResultsBox.innerHTML = '';
+        return;
+      }
+
+      const matches = Object.values(PRODUCTS).filter(
+        (p) => p.name.toLowerCase().includes(query) || p.subtitle.toLowerCase().includes(query)
+      );
+
+      if (matches.length === 0) {
+        searchResultsBox.innerHTML = '<p class="text-xs text-charcoal/60 py-2">لا توجد نتائج مطابقة لبحثك.</p>';
+        return;
+      }
+
+      searchResultsBox.innerHTML = matches
+        .map(
+          (item) => `
+          <div class="flex items-center justify-between bg-cream p-3 rounded-xl border border-borderSand">
+            <div>
+              <p class="text-xs font-bold text-olive">${item.name}</p>
+              <p class="text-[11px] text-charcoal/60">${item.price} ج.م</p>
+            </div>
+            <button onclick="addToCart('${item.id}'); searchBarDrawer.classList.add('hidden');" class="bg-olive text-white text-xs font-bold px-3 py-1.5 rounded-lg hover:bg-olive-dark">
+              + أضيفي للسلة
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    });
+
+    // نافذة عضوية Pro
+    function openProModal() {
+      const modal = document.getElementById('pro-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProModal() {
+      const modal = document.getElementById('pro-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // إشعار Toast
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    function handleCheckout() {
+      if (cart.length === 0) {
+        showToast('أضيفي منتجاً واحداً على الأقل لإتمام الطلب');
+        return;
+      }
+      closeCart();
+      showToast('جاري الانتقال لصفحة الدفع الآمن (WooCommerce Checkout)...');
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('شكراً لاشتراكك! كود الخصم الخاص بكِ: AURRELIA10');
+    }
+
+    // تهيئة السلة عند تحميل الصفحة
+    renderCart();
+  </script>
+</body>
+</html>
